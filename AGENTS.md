@@ -2,17 +2,6 @@
 
 A minimal Jenkins declarative pipeline example.
 
-## Project Layout
-
-```text
-.
-├── Jenkinsfile   # Single-stage declarative pipeline (Build stage)
-├── README.md
-├── LICENSE
-└── .github/workflows/
-    └── main.yml
-```
-
 ## Usage
 
 This repo has no application code to build — it exists to demonstrate a
