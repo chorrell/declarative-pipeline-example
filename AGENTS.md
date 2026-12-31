@@ -8,8 +8,9 @@ This repo has no application code to build — it exists to demonstrate a
 Jenkins declarative pipeline. To try it:
 
 1. Point a Jenkins pipeline job at this repo.
-2. Jenkins reads `Jenkinsfile` and runs the `Build` stage, which echoes the
-   pinned `VERSION` environment variable.
+2. Jenkins reads `Jenkinsfile` and runs two stages. The `Build` stage shows the
+   `VERSION` environment variable. The `Test` stage calls the `runTests`
+   function, which runs `run-tests.sh`.
 
 ## Code Style
 

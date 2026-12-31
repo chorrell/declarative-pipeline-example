@@ -9,21 +9,35 @@ smallest useful `Jenkinsfile` and how to run it in CI without a Jenkins server.
 
 ## The pipeline
 
-[`Jenkinsfile`](Jenkinsfile) defines a single `Build` stage that runs on any
-agent and echoes a `VERSION` set in the `environment` block:
+[`Jenkinsfile`](Jenkinsfile) has two stages that run on any agent:
+
+- `Build` shows the `VERSION` from the `environment` block.
+- `Test` calls the `runTests` function two times. The function is outside the
+  `pipeline` block, and it runs [`run-tests.sh`](run-tests.sh). This script is an
+  example. It only shows the name of the test suite.
 
 ```groovy
+def runTests(String suite) {
+  sh "./run-tests.sh ${suite}"
+}
+
 pipeline {
   agent any
 
   environment {
-    VERSION = '1.0.0'
+    VERSION = '1.1.0'
   }
 
   stages {
     stage('Build') {
       steps {
         echo "Building ${VERSION}"
+      }
+    }
+    stage('Test') {
+      steps {
+        runTests('unit')
+        runTests('integration')
       }
     }
   }
@@ -37,7 +51,8 @@ pipeline {
 1. Create a **Pipeline** (or **Multibranch Pipeline**) job.
 2. Set **Definition** to *Pipeline script from SCM* and point it at this
    repository.
-3. Run the job. The console output shows `Building 1.0.0`.
+3. Run the job. The console output shows `Building 1.1.0`,
+   `Running unit tests` and `Running integration tests`.
 
 ### In GitHub Actions
 
