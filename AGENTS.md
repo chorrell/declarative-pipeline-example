@@ -21,10 +21,16 @@ Jenkins declarative pipeline. To try it:
 
 - `.github/workflows/main.yml`: GitHub Actions workflow (see file for current
   checks; this repo's CI badge in README points to it).
+- `.github/workflows/jenkins-lint.yml`: Runs jenkins-lint on the `Jenkinsfile`.
+  It reads the version from `.pre-commit-config.yaml`. Do not write the version
+  in the workflow.
+- `.github/workflows/pre-commit.yml`: Runs all the pre-commit hooks on pull
+  requests.
 
 ## Contributing
 
 1. Branch from `main`.
 2. Keep changes to `Jenkinsfile` small and illustrative — this is a teaching
    example, not a production pipeline.
-3. Open a PR; CI runs the configured GitHub Actions workflow.
+3. Run `prek run --all-files`. Docker must be in operation.
+4. Open a PR; CI runs the configured GitHub Actions workflows.
