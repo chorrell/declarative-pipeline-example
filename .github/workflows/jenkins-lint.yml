@@ -1,0 +1,33 @@
+---
+name: jenkins-lint
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded runs on a PR, but let every push to main finish
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  jenkins-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The version comes from .pre-commit-config.yaml. As a result, one
+      # Dependabot update changes the hook and this workflow.
+      - name: Run jenkins-lint
+        run: |
+          rev="$(yq --exit-status '.repos[] | select(.repo == "https://github.com/jenkinsci/jenkins-lint") | .rev' .pre-commit-config.yaml)"
+          pipx run "jenkins-lint==${rev#v}" --output-format github .

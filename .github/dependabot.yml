@@ -20,3 +20,11 @@ updates:
     multi-ecosystem-group: "tooling"
     cooldown:
       default-days: 7
+
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    patterns:
+      - "*"
+    multi-ecosystem-group: "tooling"
+    cooldown:
+      default-days: 7
